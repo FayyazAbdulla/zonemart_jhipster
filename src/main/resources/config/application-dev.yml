@@ -18,7 +18,7 @@ logging:
     ROOT: DEBUG
     tech.jhipster: DEBUG
     org.hibernate.SQL: DEBUG
-    com.teamcodeme.zonemart: DEBUG
+    com.zonemart: DEBUG
 
 spring:
   devtools:
@@ -32,8 +32,8 @@ spring:
       indent-output: true
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:postgresql://localhost:5432/zonemart
-    username: zonemart
+    url: jdbc:postgresql://localhost:5432/ZoneMart
+    username: ZoneMart
     password:
     hikari:
       poolName: Hikari

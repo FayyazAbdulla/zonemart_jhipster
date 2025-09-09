@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20250909154848"
+  },
+  "applications": ["ZoneMart"],
+  "documentation": "Product categories",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "CategoryType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ELECTRONICS,HOME_APPLIANCES,SMART_ACCESSORIES,VEHICLE_APPLIANCES,CLEANING_APPLIANCES"
+    }
+  ],
+  "name": "Category",
+  "relationships": [
+    {
+      "otherEntityName": "product",
+      "otherEntityRelationshipName": "category",
+      "relationshipName": "product",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

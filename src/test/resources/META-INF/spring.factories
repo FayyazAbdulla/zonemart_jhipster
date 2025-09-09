@@ -1,3 +1,4 @@
 org.springframework.test.context.ContextCustomizerFactory = \
     com.teamcodeme.zonemart.config.\
+    SqlTestContainersSpringContextCustomizerFactory,com.zonemart.config.\
     SqlTestContainersSpringContextCustomizerFactory

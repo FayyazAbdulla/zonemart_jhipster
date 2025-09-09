@@ -14,7 +14,7 @@ module.exports = async (config, options, targetOptions) => {
   if (config.mode === 'development') {
     config.plugins.push(
       new WebpackNotifierPlugin({
-        title: 'Zonemart',
+        title: 'Zone Mart',
         contentImage: path.join(__dirname, 'logo-jhipster.png'),
       }),
     );

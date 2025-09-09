@@ -1,0 +1,122 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-shipment-heading" data-cy="ShipmentCreateUpdateHeading">Create or edit a Shipment</h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let trackingNumberRef = editForm.get('trackingNumber')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_trackingNumber">Tracking Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="trackingNumber"
+            id="field_trackingNumber"
+            data-cy="trackingNumber"
+            formControlName="trackingNumber"
+          />
+          @if (trackingNumberRef.invalid && (trackingNumberRef.dirty || trackingNumberRef.touched)) {
+            <div>
+              @if (editForm.get('trackingNumber')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let carrierRef = editForm.get('carrier')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_carrier">Carrier</label>
+          <input type="text" class="form-control" name="carrier" id="field_carrier" data-cy="carrier" formControlName="carrier" />
+          @if (carrierRef.invalid && (carrierRef.dirty || carrierRef.touched)) {
+            <div>
+              @if (editForm.get('carrier')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_shippedDate">Shipped Date</label>
+          <div class="d-flex">
+            <input
+              id="field_shippedDate"
+              data-cy="shippedDate"
+              type="datetime-local"
+              class="form-control"
+              name="shippedDate"
+              formControlName="shippedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_expectedDeliveryDate">Expected Delivery Date</label>
+          <div class="d-flex">
+            <input
+              id="field_expectedDeliveryDate"
+              data-cy="expectedDeliveryDate"
+              type="datetime-local"
+              class="form-control"
+              name="expectedDeliveryDate"
+              formControlName="expectedDeliveryDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_deliveryDate">Delivery Date</label>
+          <div class="d-flex">
+            <input
+              id="field_deliveryDate"
+              data-cy="deliveryDate"
+              type="datetime-local"
+              class="form-control"
+              name="deliveryDate"
+              formControlName="deliveryDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_order">Order</label>
+          <select class="form-control" id="field_order" data-cy="order" name="order" formControlName="order" [compareWith]="compareOrder">
+            <option [ngValue]="null"></option>
+            @for (orderOption of ordersSharedCollection; track $index) {
+              <option [ngValue]="orderOption">{{ orderOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

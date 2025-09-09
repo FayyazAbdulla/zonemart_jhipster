@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (shipment(); as shipmentRef) {
+      <div>
+        <h2 data-cy="shipmentDetailsHeading"><span>Shipment</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ shipmentRef.id }}</span>
+          </dd>
+          <dt><span>Tracking Number</span></dt>
+          <dd>
+            <span>{{ shipmentRef.trackingNumber }}</span>
+          </dd>
+          <dt><span>Carrier</span></dt>
+          <dd>
+            <span>{{ shipmentRef.carrier }}</span>
+          </dd>
+          <dt><span>Shipped Date</span></dt>
+          <dd>
+            <span>{{ shipmentRef.shippedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Expected Delivery Date</span></dt>
+          <dd>
+            <span>{{ shipmentRef.expectedDeliveryDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Delivery Date</span></dt>
+          <dd>
+            <span>{{ shipmentRef.deliveryDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Order</span></dt>
+          <dd>
+            @if (shipment()!.order) {
+              <div>
+                <a [routerLink]="['/order', shipment()!.order?.id, 'view']">{{ shipmentRef.order?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/shipment', shipmentRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

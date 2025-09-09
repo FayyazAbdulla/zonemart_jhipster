@@ -92,7 +92,7 @@ management:
 
 spring:
   application:
-    name: zonemart
+    name: ZoneMart
   docker:
     compose:
       enabled: true
@@ -123,7 +123,7 @@ spring:
       hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
       hibernate.id.new_generator_mappings: true
       hibernate.connection.provider_disables_autocommit: true
-      hibernate.cache.use_second_level_cache: false
+      hibernate.cache.use_second_level_cache: true
       hibernate.cache.use_query_cache: false
       hibernate.generate_statistics: false
       # modify batch size as necessary
@@ -152,13 +152,13 @@ spring:
           authorities-claim-name: auth
   task:
     execution:
-      thread-name-prefix: zonemart-task-
+      thread-name-prefix: zone-mart-task-
       pool:
         core-size: 2
         max-size: 50
         queue-capacity: 10000
     scheduling:
-      thread-name-prefix: zonemart-scheduling-
+      thread-name-prefix: zone-mart-scheduling-
       pool:
         size: 2
   thymeleaf:
@@ -189,7 +189,7 @@ info:
 
 jhipster:
   clientApp:
-    name: 'zonemartApp'
+    name: 'zoneMartApp'
   # By default CORS is disabled. Uncomment to enable.
   # cors:
   #   allowed-origins: "http://localhost:8100,http://localhost:9000"
@@ -199,12 +199,12 @@ jhipster:
   #   allow-credentials: true
   #   max-age: 1800
   mail:
-    from: zonemart@localhost
+    from: ZoneMart@localhost
   api-docs:
     default-include-pattern: /api/**
     management-include-pattern: /management/**
-    title: Zonemart API
-    description: Zonemart API documentation
+    title: Zone Mart API
+    description: Zone Mart API documentation
     version: 0.0.1
     terms-of-service-url:
     contact-name:
