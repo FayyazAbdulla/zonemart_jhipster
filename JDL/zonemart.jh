@@ -1,0 +1,179 @@
+/**
+ * ZoneMart Online Store - JDL Schema (Angular + Gradle)
+ */
+
+/*
+// ENUMS
+*/
+enum UserRole {
+  CUSTOMER,
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING,
+  PROCESSING,
+  SHIPPED,
+  DELIVERED,
+  CANCELLED,
+  RETURNED
+}
+
+enum PaymentStatus {
+  PENDING,
+  COMPLETED,
+  FAILED,
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CREDIT_CARD,
+  DEBIT_CARD,
+  PAYPAL,
+  CASH_ON_DELIVERY,
+  BANK_TRANSFER
+}
+
+enum CategoryType {
+  ELECTRONICS,
+  HOME_APPLIANCES,
+  SMART_ACCESSORIES,
+  VEHICLE_APPLIANCES,
+  CLEANING_APPLIANCES
+}
+
+/*
+// ENTITIES
+*/
+
+/**
+ * Custom user entity for ZoneMart
+ */
+entity AppUser {
+  name String required
+  email String required unique
+  password String required
+  phoneNumber String
+  role UserRole required
+}
+
+/**
+ * Product categories
+ */
+entity Category {
+  name String required
+  description String
+  type CategoryType required
+}
+
+/**
+ * Product details
+ */
+entity Product {
+  name String required
+  description String
+  price BigDecimal required
+  stockQuantity Integer required
+  sku String required unique
+  imageUrl String
+  isActive Boolean required
+}
+
+/**
+ * Shopping cart for each customer
+ */
+entity Cart {
+  createdDate Instant required
+  updatedDate Instant
+}
+
+/**
+ * Individual items inside a shopping cart
+ */
+entity CartItem {
+  quantity Integer required
+}
+
+/**
+ * Order details
+ */
+entity Order {
+  orderDate Instant required
+  totalAmount BigDecimal required
+  status OrderStatus required
+  shippingAddress String required
+}
+
+/**
+ * Payment details for an order
+ */
+entity Payment {
+  paymentDate Instant required
+  amount BigDecimal required
+  method PaymentMethod required
+  status PaymentStatus required
+}
+
+/**
+ * Shipment tracking information
+ */
+entity Shipment {
+  trackingNumber String required unique
+  carrier String required
+  shippedDate Instant
+  expectedDeliveryDate Instant
+  deliveryDate Instant
+}
+
+/*
+// RELATIONSHIPS
+*/
+
+relationship OneToMany {
+  Category{product} to Product{category},       // Category → Product
+  Product{cartItem} to CartItem{product},       // Product → CartItem
+  Cart{cartItem} to CartItem{cart},             // Cart → CartItem
+  AppUser{cart} to Cart{user},                  // User → Cart
+  AppUser{order} to Order{customer},            // User → Order
+  Order{payment} to Payment{order},             // Order → Payment
+  Order{shipment} to Shipment{order}            // Order → Shipment
+}
+
+relationship ManyToMany {
+  Product{relatedProduct} to Product{relatedTo} // Related products
+}
+
+/*
+// CONFIGURATIONS
+*/
+
+// Pagination
+paginate Product, Order, Payment, Shipment with pagination
+
+// DTO mapping
+dto * with mapstruct
+
+// Service layer generation
+service all with serviceImpl
+
+// Enable filtering
+filter Product, Order, Payment, Shipment
+
+/*
+// APPLICATION
+*/
+application {
+  config {
+    baseName ZoneMart
+    applicationType monolith
+    packageName com.zonemart
+    authenticationType jwt
+    prodDatabaseType postgresql
+    buildTool gradle
+    serviceDiscoveryType no
+    testFrameworks [cypress]
+    enableHibernateCache true
+    clientFramework angularX
+  }
+  entities *
+}
